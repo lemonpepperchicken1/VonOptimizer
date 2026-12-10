@@ -1,14 +1,5 @@
 reg add "HKLM\System\CurrentControlSet\Services\PimIndexMaintenanceSvc" /v "Start" /t REG_DWORD /d "4" /f
-reg add "HKLM\System\CurrentControlSet\Services\BcastDVRUserService" /v "Start" /t REG_DWORD /d "4" /f
 reg add "HKLM\System\CurrentControlSet\Services\xbgm" /v "Start" /t REG_DWORD /d "4" /f
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "AppCaptureEnabled" /t REG_DWORD /d "0" /f
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "AudioCaptureEnabled" /t REG_DWORD /d "0" /f
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "CursorCaptureEnabled" /t REG_DWORD /d "0" /f
-reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v "MicrophoneCaptureEnabled" /t REG_DWORD /d "0" /f
-reg add "HKCU\System\GameConfigStore" /v "GameDVR_FSEBehavior" /t REG_DWORD /d "2" /f
-reg add "HKCU\System\GameConfigStore" /v "GameDVR_HonorUserFSEBehaviorMode" /t REG_DWORD /d "2" /f
-reg add "HKCU\System\GameConfigStore" /v "GameDVR_Enabled" /t REG_DWORD /d "0" /f
-reg add "HKLM\Software\Policies\Microsoft\Windows\GameDVR" /v "AllowgameDVR" /t REG_DWORD /d "0" /f
 reg add "HKCU\Software\Microsoft\GameBar" /v "AutoGameModeEnabled" /t REG_DWORD /d "0" /f
 
 sc config DiagTrack start= disabled
@@ -29,7 +20,6 @@ sc config TermService start= disabled
 sc config SensrSvc start= disabled
 sc config shpamsvc start= disabled
 sc config diagnosticshub.standardcollector.service start= disabled
-sc config PhoneSvc start= disabled
 sc config TapiSrv start= disabled
 sc config WalletService start= disabled
 sc config WebClient start= disabled
@@ -37,17 +27,11 @@ sc config MixedRealityOpenXRSvc start= disabled
 sc config stisvc start= disabled
 sc config WbioSrvc start= disabled
 sc config Wecsvc start= disabled
-sc config XboxGipSvc start= disabled
-sc config XblAuthManager start= disabled
-sc config XboxNetApiSvc start= disabled
-sc config XblGameSave start= disabled
 sc config SEMgrSvc start= disabled
 
 sc config Backupper Service start= disabled
-sc config BthAvctpSvc start= disabled
 sc config BDESVC start= disabled
 
-sc config DevQueryBroker start= disabled
 
 sc config dmwappushservice start= disabled
 sc config TrkWks start= disabled
@@ -87,7 +71,6 @@ schtasks /DELETE /TN "Driver Easy Scheduled Scan" /f
 schtasks /DELETE /TN "ModifyLinkUpdate" /f
 schtasks /DELETE /TN "SoftMakerUpdater" /f
 schtasks /DELETE /TN "StartCN" /f
-schtasks /DELETE /TN "StartDVR" /f
 schtasks /Change /TN "Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser" /Disable
 schtasks /Change /TN "Microsoft\Windows\Application Experience\PcaPatchDbTask" /Disable
 schtasks /Change /TN "Microsoft\Windows\Application Experience\ProgramDataUpdater" /Disable
@@ -165,4 +148,3 @@ schtasks /Change /TN "Microsoft\Windows\Work Folders\Work Folders Maintenance Wo
 schtasks /Change /TN "Microsoft\Windows\Workplace Join\Automatic-Device-Join" /Disable
 schtasks /Change /TN "Microsoft\Windows\WwanSvc\NotificationTask" /Disable
 schtasks /Change /TN "Microsoft\Windows\WwanSvc\OobeDiscovery" /Disable
-schtasks /Change /TN "Microsoft\XblGameSave\XblGameSaveTask" /Disable
